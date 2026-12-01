@@ -1,0 +1,19 @@
+<section id="setup" class="alt">
+<div class="head">
+<p class="eyebrow">My experiment</p>
+<h2>A 30-day production simulation in MLflow</h2>
+</div>
+<table class="rise" style="--i:1">
+<tr class="hd"><th style="width:18%">Part</th><th style="width:82%">What I built</th></tr>
+<tr><td>Worlds</td><td>2-D toy world: two Gaussian blobs with a fixed P(y | x); the true boundary bends for x1 &gt; 3, where there is no training data. Second world: scikit-learn digits (8 × 8 images).</td></tr>
+<tr class="band"><td>Model and filter</td><td>MLP classifier; 12 signals → logistic regression on D_sf → one-sided Welch test.</td></tr>
+<tr><td>Each day</td><td>n = 200 user samples, m = 0.05, α = 0.05; 30 days, the shift ramps in from day 11.</td></tr>
+<tr class="band"><td>Ground truth</td><td>True accuracy from 5,000 fresh labelled samples per day, hidden from the filter.</td></tr>
+<tr><td>Shifts</td><td>Covariate (harmful and benign), label, extrapolation, concept; digits with pixel noise or rotation.</td></tr>
+<tr class="band"><td>Baselines</td><td>Mean-confidence threshold; per-feature KS test on the inputs (Bonferroni-corrected).</td></tr>
+<tr><td>MLflow</td><td>Parameters, one metric step per day, plots, and the gate as a pyfunc model at alias @champion.</td></tr>
+</table>
+<p class="rise" style="--i:2">13 scenarios, each with a written prediction before the run. <span class="mono">uv run python scripts/run_scenarios.py</span> reproduces all of them in about 10 s on a laptop CPU.</p>
+<div class="pn"><p class="fl">Suitability Filter · own experiment</p><div class="num"></div></div>
+<aside>About 1 min. My own re-implementation, not the authors’ code. The toy world is chosen so that I know the true accuracy every day: labels follow a fixed rule, so I can draw fresh labelled samples just for scoring, which the filter never sees. The true boundary bends in a region with no training data, which lets me provoke confident mistakes. The two baselines are the ones the assignment suggests: a confidence threshold and a KS drift test. Everything is tracked in MLflow: each day is a metric step, so the MLflow chart view is the monitoring timeline, and the gate is registered as a model, the way a deployment pipeline would load it.</aside>
+</section>

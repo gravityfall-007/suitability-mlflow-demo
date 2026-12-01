@@ -1,0 +1,30 @@
+<section id="pipeline">
+<div class="head">
+<p class="eyebrow">Method</p>
+<h2>Five steps from logits to a decision</h2>
+</div>
+<div class="steps">
+<div class="step rise" style="--i:1"><p class="k">01</p><p class="h">Classifier M</p><p class="t">Any trained classifier, kept frozen.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:2"><p class="k">02</p><p class="h">Signals s(x)</p><p class="t">12 label-free values per sample, from M’s logits.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:3"><p class="k">03</p><p class="h">Correctness estimator C</p><p class="t">Logistic regression for P(M is correct), fit on labelled D_sf.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:4"><p class="k">04</p><p class="h">Accuracy estimates</p><p class="t">Mean of p_c(x) on D_test and on D_u.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step last rise" style="--i:5"><p class="k">05</p><p class="h">Welch test</p><p class="t">One-sided non-inferiority test with margin m.</p></div>
+</div>
+<div class="chips4 rise" style="--i:6">
+<p class="chip">D_train → trains M</p>
+<p class="chip">D_sf → trains C</p>
+<p class="chip">D_test → reference</p>
+<p class="chip dk">D_u → user batch, no labels</p>
+</div>
+<div class="row rise" style="--i:7">
+<p class="pill s">p ≤ α → SUITABLE</p>
+<p class="pill i">p &gt; α → INCONCLUSIVE</p>
+<p class="grow">INCONCLUSIVE means “could not show it is safe”, not “unsafe”: too few samples give the same answer.</p>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>About 1 min 30 s. Walk left to right. M is frozen. For every sample we compute signals from its output: confidence, entropy, logit margins, energy. A logistic regression C learns to predict whether M is right from those signals. It is trained on its own labelled holdout D_sf, separate from train and test, so it does not overfit to the reference set. Averaging p_c over a dataset gives an accuracy estimate. We do this on the labelled test set and on the unlabelled user batch, and compare the two with a one-sided Welch t-test. Stress the asymmetric output: SUITABLE or INCONCLUSIVE, never UNSUITABLE. INCONCLUSIVE can simply mean there is too little data.</aside>
+</section>

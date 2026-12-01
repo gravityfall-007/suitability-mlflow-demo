@@ -1,0 +1,33 @@
+<section id="test">
+<div class="head">
+<p class="eyebrow">Method · steps 4 and 5</p>
+<h2>The null says: the model got worse</h2>
+</div>
+<div class="row">
+<div class="col" style="width:880px">
+<div class="inkbox rise" style="--i:1">
+<p class="k">Non-inferiority hypotheses</p>
+<p class="fs">H0: μ_target &lt; μ_source − m</p>
+<p class="fs">H1: μ_target ≥ μ_source − m</p>
+<p class="t">μ = true mean of p_c(x) on each distribution.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="k">ONE-SIDED WELCH T-TEST</p>
+<p class="mono" style="font-size:28px;color:#14213D">t = (mean_u − mean_test + m) / SE</p>
+<p class="mono" style="font-size:28px;color:#14213D">SE = √(s²_u / n_u + s²_test / n_test)</p>
+<p class="ts">Unequal variances allowed; degrees of freedom by Welch–Satterthwaite.</p>
+</div>
+</div>
+<div class="col grow">
+<h3 class="rise" style="--i:3">Why flip the usual null?</h3>
+<p class="rise" style="--i:3">A drift test’s null is “no change”: failing to reject looks like safety, even with five samples.</p>
+<p class="rise" style="--i:4">Here safety must be shown. Small batches, noisy estimates or m = 0 all push towards INCONCLUSIVE, the safe error.</p>
+<div class="card rise" style="--i:5">
+<p class="k">MY CODE (filter.py)</p>
+<p class="mono" style="font-size:24px;color:#14213D">stats.ttest_ind(user, test − m,<br>  equal_var=False,<br>  alternative="greater")</p>
+</div>
+</div>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>About 1 min 15 s. This is a non-inferiority test, borrowed from clinical trials. The null hypothesis is the bad case: the user-side mean correctness is more than m below the source mean. Only strong evidence rejects it and gives SUITABLE. Welch’s version does not assume equal variances, which matters because the user and test batches can differ a lot in size and spread. In my code, shifting the test scores down by m and running a one-sided Welch test is exactly this. Prepare for “what happens with m = 0?”: you then have to prove the user accuracy is not lower at all, which almost never succeeds, so you mostly get INCONCLUSIVE. My scenario 09 shows that.</aside>
+</section>

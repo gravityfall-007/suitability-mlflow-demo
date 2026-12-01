@@ -1,0 +1,22 @@
+<section id="scorecard" class="nofoot">
+<div class="head">
+<p class="eyebrow">My experiment · all scenarios</p>
+<h2>Predicted before running vs observed</h2>
+</div>
+<table class="rise" style="--i:1">
+<tr class="hd"><th style="width:6%">#</th><th style="width:22%">Scenario</th><th style="width:22%">My prediction</th><th style="width:34%">Filter observed</th><th style="width:16%">KS alarms</th></tr>
+<tr><td>01</td><td>No shift</td><td>SUITABLE</td><td>30 / 30 SUITABLE</td><td>1</td></tr>
+<tr class="band"><td>02</td><td>Harmful covariate</td><td>flips to INCONCL.</td><td>14 / 14 harmful days caught</td><td>16 (2 safe)</td></tr>
+<tr><td>03</td><td>Harmful, m = 0.15</td><td>more SUITABLE</td><td>29 / 30 SUITABLE, drop tolerated</td><td>16 (all safe)</td></tr>
+<tr class="band"><td>04</td><td>No shift, n = 5</td><td>INCONCLUSIVE</td><td>10 / 30 INCONCL., weaker</td><td>3</td></tr>
+<tr><td>05</td><td>Benign shift</td><td>SUITABLE</td><td>30 / 30 SUITABLE</td><td>20 (all false)</td></tr>
+<tr class="band"><td>06</td><td>Label shift</td><td>missed</td><td>30 / 30 SUITABLE, not harmful</td><td>19 (all false)</td></tr>
+<tr><td>07</td><td>Extrapolation</td><td>wrongly SUITABLE</td><td>9 harmful days SUITABLE</td><td>20</td></tr>
+<tr class="band"><td>08</td><td>Concept shift</td><td>missed</td><td>16 harmful days SUITABLE</td><td>1</td></tr>
+<tr><td>09</td><td>No shift, m = 0</td><td>–</td><td>only 4 / 30 SUITABLE</td><td>1</td></tr>
+<tr class="band"><td>12</td><td>Digits + noise</td><td>–</td><td>caught; est. 0.79 vs true 0.44</td><td>21</td></tr>
+<tr><td>13</td><td>Digits + rotation</td><td>–</td><td>caught; est. 0.78 vs true 0.24</td><td>21</td></tr>
+</table>
+<div class="pn"><p class="fl">Suitability Filter · own experiment, seed 0 · 10 and 11 on the repeated-testing slide</p><div class="num"></div></div>
+<aside>About 30 s; do not read the table out. Point at three rows. 04: a tiny batch of 5 gives INCONCLUSIVE on only 10 of 30 days, weaker than I predicted, because the correctness scores have low variance, so even 5 samples can be enough evidence. 06: label shift is harmless in my symmetric world, so the filter is right for the wrong reason; KS still raises 19 false alarms. 09: with m = 0, the paper’s headline setting, unshifted data is SUITABLE on only 4 of 30 days: proving “not worse at all” is very hard. 12 and 13: on digits the harm is so large that it is caught, but the estimate is still 35 to 54 points too high. All numbers are from one seed.</aside>
+</section>

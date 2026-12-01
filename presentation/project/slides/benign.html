@@ -1,0 +1,17 @@
+<section id="benign">
+<div class="head">
+<p class="eyebrow">Result 2 · benign shift</p>
+<h2>Data moved, accuracy did not</h2>
+</div>
+<div class="row" style="gap:40px">
+<img class="fig rise" style="--i:1;width:578px;height:470px" src="/_blob/4beb29f3e664bb6aea0fb8f4af4cfd83" alt="Toy world on day 30 of the benign shift: the user batch has moved far to the left of the training data, along the flat part of the decision boundary, with only a few misclassified points near the boundary.">
+<img class="fig rise" style="--i:2;width:839px;height:470px" src="/_blob/5c4ac2d50f18109aea55640033e5a6af" alt="Timeline over 30 days: true accuracy stays near 0.96 and the estimate near 0.97, far above the test minus m line at 0.90. Filter SUITABLE on all 30 days; no confidence alarms; KS alarms on every day from day 11.">
+</div>
+<div class="row" style="gap:64px">
+<div class="stat rise" style="--i:3"><p class="n good">30 / 30</p><p class="l">days SUITABLE (correct)</p></div>
+<div class="stat rise" style="--i:4"><p class="n">≈ 0.96</p><p class="l">true accuracy, every day</p></div>
+<div class="stat rise" style="--i:5"><p class="n bad">20 false alarms</p><p class="l">from the KS drift test, all on safe days</p></div>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · own experiment, scenario 05</p><div class="num"></div></div>
+<aside>About 45 s. This is the strongest slide. On the left, the user data on day 30: it has moved far from the training data, but along the decision boundary, so the model is still right almost everywhere. A KS drift test sees that the inputs changed and alarms every day from day 11: 20 false alarms. The suitability filter stays SUITABLE on all 30 days, which is correct, because accuracy never dropped. This is the paper’s main argument made visible: test for harm, not for change. In an MLOps pipeline, the KS alarms would page someone 20 times for nothing.</aside>
+</section>

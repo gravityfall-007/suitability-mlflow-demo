@@ -1,0 +1,26 @@
+<section id="practice" class="alt">
+<div class="head">
+<p class="eyebrow">Critical assessment 3 / 3</p>
+<h2>Course links and practical value</h2>
+</div>
+<div class="row" style="gap:48px">
+<div class="card rise" style="--i:1;width:760px;box-sizing:border-box">
+<p class="k">LINK TO THE LECTURES</p>
+<ul class="tight">
+<li><b>MLOps monitoring:</b> replaces input drift tests (KS, MMD) with a test on estimated accuracy: harm instead of change.</li>
+<li><b>Calibration and trustworthiness:</b> depends on a calibrated C (Platt or temperature scaling on D_sf) and fails where calibration under shift fails.</li>
+<li><b>Deep learning in science:</b> brings non-inferiority testing from clinical trials; monitoring needs multiple-testing control.</li>
+</ul>
+</div>
+<div class="card grow rise" style="--i:2">
+<p class="k">YES, AS A DEPLOYMENT GATE, WHEN</p>
+<p class="ts">Classification under covariate shift; spare labelled source data for D_sf; user batches of a few hundred; budget to label a small user sample now and then for m′. Compute is one forward pass plus a logistic regression.</p>
+<p class="k">NO, WHEN</p>
+<p class="ts">Per-instance or safety-critical guarantees are needed; label or concept shift is likely; users may be adversarial; batches are tiny.</p>
+<p class="k">HOW I WOULD RUN IT</p>
+<p class="ts">Next to a drift test: KS alarm + SUITABLE → keep serving and log it; INCONCLUSIVE → label a sample and recalibrate C.</p>
+</div>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · critical assessment</p><div class="num"></div></div>
+<aside>About 1 min. Link to the course: it extends the drift-detection part of the MLOps lecture by testing harm instead of change; it depends on calibration from the trustworthiness lecture; and it imports a clinical-trial test, which connects to the statistics we discussed in Deep learning in science. Would I use it? Yes, as a cheap gate in front of a classification service with batch traffic, as long as I can label a small sample from time to time to check the estimator. Not as the only safeguard: it is blind to concept shift and to confident extrapolation. The practical recipe combines both signals: drift plus SUITABLE means log and keep serving; INCONCLUSIVE means spend labelling budget.</aside>
+</section>

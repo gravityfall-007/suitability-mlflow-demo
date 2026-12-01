@@ -1,0 +1,18 @@
+<section id="problem">
+<div class="head">
+<p class="eyebrow">The problem</p>
+<h2>The model passed its test set. Will it work on a customer’s data?</h2>
+</div>
+<div class="cards3">
+<div class="card rise" style="--i:1"><p class="k">LABELS UNAVAILABLE</p><p class="t">Expert labelling is limited or too expensive for every customer batch.</p></div>
+<div class="card rise" style="--i:2"><p class="k">LABELS UNOBSERVABLE</p><p class="t">Counterfactual outcomes, e.g. in healthcare: we never see what would have happened.</p></div>
+<div class="card rise" style="--i:3"><p class="k">LABELS ARRIVE LATE</p><p class="t">Recidivism in law enforcement is only known years after the decision.</p></div>
+</div>
+<div class="inkbox rise" style="--i:4">
+<p class="k">Definition 3.1 · suitability</p>
+<p class="f">acc(M, D_u) ≥ acc(M, D_test) − m</p>
+<p class="t">D_u: user data, unlabelled, often shifted. m: largest accepted drop. The provider has labelled D_train, D_test, D_sf, but the left side needs D_u’s labels.</p>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>About 1 min. The setting: a provider trains a classifier and measures test accuracy. A user wants to deploy it on their own data, but has no labels: labelling is too costly, outcomes are unobservable, or labels only come years later. These three examples are the paper’s own. The question becomes Definition 3.1: is accuracy on the user’s data at least test accuracy minus a margin m that the user chooses? We cannot compute the left side, because it needs the user’s labels. The whole paper is about deciding this inequality anyway, with a statistical guarantee.</aside>
+</section>

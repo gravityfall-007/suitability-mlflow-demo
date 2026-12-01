@@ -1,0 +1,27 @@
+[project]
+name = "suitability-mlflow-demo"
+version = "0.1.0"
+description = "Suitability Filter (Pouget et al., ICML 2025) as an MLOps deployment gate, tracked with MLflow"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "mlflow>=2.16",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "tabulate>=0.10.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.38"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,14 @@
+<section id="guarantees" class="alt">
+<div class="head">
+<p class="eyebrow">Theory</p>
+<h2>Guarantees hold only if C is calibrated</h2>
+</div>
+<div class="trows">
+<div class="trow rise" style="--i:1"><p class="k">Theorem 4.2</p><p class="t">For independent, normally distributed samples, the Welch test gives P(reject H0 | H0 true) ≤ α. A standard result about the means of p_c.</p></div>
+<div class="trow rise" style="--i:2"><p class="k">Corollary 4.4</p><p class="t">If C is δ-calibrated on source and target, testing with m′ = m + δ_source − δ_target bounds the false SUITABLE rate for true accuracy by α.</p></div>
+<div class="trow rise" style="--i:3"><p class="k">Remark 4.5</p><p class="t">If δ_source and δ_target are unknown or not much smaller than 1, m′ cannot be chosen: no guarantee on false positives.</p></div>
+</div>
+<div class="callout rise" style="--i:4"><p class="t"><b>Practical fix (Eq. 12):</b> label a small user sample, measure the estimation error Δ = mean(p_c − correct) on D_test and on it, then use m′ = m + Δ_test − Δ_u. <b>The paper’s own experiments do not apply this: they set m′ = m.</b></p></div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>About 1 min. The theory in three lines. Theorem 4.2 is the textbook guarantee of the t-test, but it is about the estimated correctness, not the true accuracy. To transfer it to true accuracy you need C to be calibrated on both distributions up to a known error δ (Corollary 4.4). Remark 4.5 is the honest part: if you do not know δ on the user’s data, there is no guarantee at all. Their practical fix needs a few labelled user samples, which partly defeats the “no labels” premise. Important for the critique: all reported experiments use m′ = m, so the guarantee is never what is actually being tested.</aside>
+</section>
