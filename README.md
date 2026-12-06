@@ -199,6 +199,7 @@ reproduced with a citation on the slide; all other plots come from this experime
 |---|---|
 | [`presentation/SPEAKER_NOTES.md`](presentation/SPEAKER_NOTES.md) | Full spoken transcript for each slide, with target times and Q&A preparation |
 | [`presentation/Speaker_Notes.pdf`](presentation/Speaker_Notes.pdf) | The same transcript as a printable PDF |
+| [`presentation/QA_PREP.md`](presentation/QA_PREP.md) · [`QA_Prep.pdf`](presentation/QA_Prep.pdf) | 63 likely questions from the lecturer and audience, with answers: predict-then-run, method and equation details, code details, decisions, broader questions |
 | `presentation/project/` | Slide sources: one HTML file per slide plus `deck.css`; each slide's `<aside>` holds its transcript for presenter view |
 
 ## Use of AI tools
