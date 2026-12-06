@@ -1,0 +1,19 @@
+<section id="catch" class="alt">
+<div class="head">
+<p class="eyebrow">The catch</p>
+<h2>The guesses must be honest</h2>
+</div>
+<div class="row" style="gap:48px">
+<div class="col" style="width:820px">
+<p class="lead rise" style="--i:1">If the model is <b>confidently wrong</b>, every signal says “easy sample”. The guessed accuracy stays high, and the filter can say SUITABLE when it shouldn’t.</p>
+</div>
+<div class="inkbox grow rise" style="--i:2">
+<p class="k">What the paper says</p>
+<p class="t">Wrong SUITABLE decisions stay below rate α only if the guesses are calibrated on the customer’s data. Otherwise there is no guarantee (Remark 4.5).</p>
+<p class="k">The fix it suggests</p>
+<p class="t">Label a few customer samples now and then, measure how wrong the guesses are, and widen the margin by that amount.</p>
+</div>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>(0:50) There is a catch. Everything depends on the guesses being honest. If the model is confidently wrong, all its signals say “easy sample”, the guessed accuracy stays high, and the filter can say SUITABLE when it should not. The paper is open about this. Its guarantee, that wrong SUITABLE decisions happen at most at the rate alpha, only holds if the guesses are calibrated on the customer’s data. Without that, Remark 4.5 says there is no guarantee at all. Their fix: label a few customer samples now and then, measure how wrong the guesses are, and widen the margin by that amount.</aside>
+</section>

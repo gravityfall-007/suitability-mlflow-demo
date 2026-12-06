@@ -1,19 +1,15 @@
 <section id="setup" class="alt">
 <div class="head">
 <p class="eyebrow">My experiment</p>
-<h2>A 30-day production simulation in MLflow</h2>
+<h2>30 days of a model in production</h2>
 </div>
-<table class="rise" style="--i:1">
-<tr class="hd"><th style="width:18%">Part</th><th style="width:82%">What I built</th></tr>
-<tr><td>Worlds</td><td>2-D toy world: two Gaussian blobs with a fixed P(y | x); the true boundary bends for x1 &gt; 3, where there is no training data. Second world: scikit-learn digits (8 × 8 images).</td></tr>
-<tr class="band"><td>Model and filter</td><td>MLP classifier; 12 signals → logistic regression on D_sf → one-sided Welch test.</td></tr>
-<tr><td>Each day</td><td>n = 200 user samples, m = 0.05, α = 0.05; 30 days, the shift ramps in from day 11.</td></tr>
-<tr class="band"><td>Ground truth</td><td>True accuracy from 5,000 fresh labelled samples per day, hidden from the filter.</td></tr>
-<tr><td>Shifts</td><td>Covariate (harmful and benign), label, extrapolation, concept; digits with pixel noise or rotation.</td></tr>
-<tr class="band"><td>Baselines</td><td>Mean-confidence threshold; per-feature KS test on the inputs (Bonferroni-corrected).</td></tr>
-<tr><td>MLflow</td><td>Parameters, one metric step per day, plots, and the gate as a pyfunc model at alias @champion.</td></tr>
-</table>
-<p class="rise" style="--i:2">13 scenarios, each with a written prediction before the run. <span class="mono">uv run python scripts/run_scenarios.py</span> reproduces all of them in about 10 s on a laptop CPU.</p>
+<div class="grid2">
+<div class="card rise" style="--i:1"><div class="iconrow"><x-icon name="Clock"></x-icon><p class="t">Every day, 200 new customer samples arrive. From day 11 the data start to shift.</p></div></div>
+<div class="card rise" style="--i:2"><div class="iconrow"><x-icon name="Search"></x-icon><p class="t">I generate the data, so I know the true accuracy every day. The filter does not.</p></div></div>
+<div class="card rise" style="--i:3"><div class="iconrow"><x-icon name="Warning"></x-icon><p class="t">Two simple alarms to compare: low average confidence, and a KS drift test on the inputs.</p></div></div>
+<div class="card rise" style="--i:4"><div class="iconrow"><x-icon name="Database"></x-icon><p class="t">Every day’s decision is logged in MLflow; the gate is registered as a model.</p></div></div>
+</div>
+<p class="rise" style="--i:5">Toy 2-D data, so we can see the shift, plus handwritten digits. My own code, not the authors’.</p>
 <div class="pn"><p class="fl">Suitability Filter · own experiment</p><div class="num"></div></div>
-<aside>About 1 min. My own re-implementation, not the authors’ code. The toy world is chosen so that I know the true accuracy every day: labels follow a fixed rule, so I can draw fresh labelled samples just for scoring, which the filter never sees. The true boundary bends in a region with no training data, which lets me provoke confident mistakes. The two baselines are the ones the assignment suggests: a confidence threshold and a KS drift test. Everything is tracked in MLflow: each day is a metric step, so the MLflow chart view is the monitoring timeline, and the gate is registered as a model, the way a deployment pipeline would load it.</aside>
+<aside>(0:45) My experiment simulates thirty days of a model in production. Every day, 200 new customer samples arrive, and from day 11 the data start to shift. Because I generate the data myself, I know the true accuracy every day; the filter does not. I compare it with two simple alarms: one fires when the model’s average confidence drops, the other is the KS drift test on the inputs. Everything is logged in MLflow. I use toy 2-D data, so we can actually see the shift, plus handwritten digits. This is my own code, not the authors’.</aside>
 </section>

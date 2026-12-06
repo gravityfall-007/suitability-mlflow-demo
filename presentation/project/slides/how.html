@@ -1,0 +1,18 @@
+<section id="how" class="alt">
+<div class="head">
+<p class="eyebrow">How it works</p>
+<h2>Three steps, no customer labels</h2>
+</div>
+<div class="cards3">
+<div class="card rise" style="--i:1"><p class="k">STEP 1</p><p class="ch">Guess, for each sample: is the model right?</p><p class="ts">A small logistic regression reads the model’s confidence signals (top probability, entropy, gap between the top two classes). It learns this once, on spare labelled data of ours.</p></div>
+<div class="card rise" style="--i:2"><p class="k">STEP 2</p><p class="ch">Average the guesses</p><p class="ts">The average guess is an estimate of accuracy. Compute it on our test set and on the customer’s batch.</p></div>
+<div class="card rise" style="--i:3"><p class="k">STEP 3</p><p class="ch">Compare with a t-test</p><p class="ts">Is the customer’s accuracy at least test accuracy − m? Strong evidence gives SUITABLE, otherwise INCONCLUSIVE.</p></div>
+</div>
+<div class="row rise" style="--i:4">
+<p class="pill s">SUITABLE</p>
+<p class="pill i">INCONCLUSIVE</p>
+<p class="grow">The only two answers. There is no “unsuitable”.</p>
+</div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>(1:10) It works in three steps. Step one: for every single sample, guess whether the model is right. We use signals that need no labels, like the model’s highest probability, the entropy of its output, or the gap between the top two classes. A small logistic regression learns to turn these signals into a probability of being correct. It is trained once, on some spare labelled data from our side. Step two: average those guesses. The average guess is an estimate of accuracy. We do that on our test set and on the customer’s batch. Step three: compare the two averages with a one-sided t-test. If the customer’s accuracy is clearly at least the test accuracy minus m, we say SUITABLE. Otherwise we say INCONCLUSIVE. Notice that we never need a single label from the customer.</aside>
+</section>

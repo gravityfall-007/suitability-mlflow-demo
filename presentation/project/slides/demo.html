@@ -5,17 +5,14 @@
 </div>
 <div class="row rise" style="--i:1;gap:24px">
 <p class="chip">uv run streamlit run app.py</p>
-<p class="chip">uv run mlflow ui --backend-store-uri sqlite:///mlflow.db</p>
 </div>
 <table class="rise" style="--i:2">
-<tr class="hd"><th style="width:28%">I change</th><th style="width:34%">Prediction</th><th style="width:38%">Why</th></tr>
-<tr><td>Shift strength ↑</td><td>flips to INCONCLUSIVE</td><td>estimate falls below test − m</td></tr>
-<tr><td>Margin m ↑</td><td>more SUITABLE</td><td>a bigger drop is tolerated</td></tr>
-<tr><td>Batch size n = 5</td><td>more INCONCLUSIVE, even with no shift</td><td>too little evidence to reject H0</td></tr>
-<tr><td>Benign shift</td><td>SUITABLE, KS alarms</td><td>the filter tests harm, not change</td></tr>
-<tr><td>Extrapolation</td><td>wrongly SUITABLE</td><td>C stays confident off-distribution</td></tr>
+<tr class="hd"><th style="width:30%">I change</th><th style="width:36%">What should happen?</th><th style="width:34%">Why</th></tr>
+<tr><td>Shift strength ↑</td><td>turns INCONCLUSIVE</td><td>the estimate falls below the line</td></tr>
+<tr><td>Tiny batch, n = 5</td><td>more INCONCLUSIVE, even with no shift</td><td>too little evidence</td></tr>
+<tr><td>Harmless shift</td><td>stays SUITABLE, KS alarms</td><td>it tests harm, not change</td></tr>
 </table>
-<p class="rise" style="--i:3">Each change reruns 30 simulated days in a few seconds; any configuration can be logged to MLflow from the dashboard.</p>
+<p class="rise" style="--i:3">Think about your answer before I press run. Each run takes a few seconds.</p>
 <div class="pn"><p class="fl">Suitability Filter · own experiment</p><div class="num"></div></div>
-<aside>About 2 min, live. Switch to the Streamlit dashboard. Suggested order: start with no shift, then the harmful covariate shift, and slide the shift strength up so the timeline turns amber. Then switch to the benign shift and show the KS markers firing while the filter stays green. If time allows, the extrapolation case. Invite the lecturer to pick a parameter and say the prediction before pressing run. Backup if the live demo fails: the MLflow UI has all 13 precomputed runs, and the previous slides show the same plots.</aside>
+<aside>(2:00, live) Now let’s try it live. [Switch to the Streamlit dashboard: uv run streamlit run app.py.] Before I press run, think about what will happen. First, I increase the shift strength. The timeline should turn amber, because the estimate falls below the line. [Run, point at the day it flips.] Second, I make the batch tiny: five samples, no shift. We should see more INCONCLUSIVE days, because there is too little evidence. [Run. In my sweep this gave 10 of 30 INCONCLUSIVE days.] Third, the harmless shift. The filter should stay green while the KS markers fire. [Run.] [Backup if the demo fails: the MLflow UI holds all precomputed runs, and slides 10–12 show the same plots.]</aside>
 </section>

@@ -148,6 +148,29 @@ ul.tight li { font-size: 24px; line-height: 1.4; color: var(--body); }
 .answer.fragment { opacity: 0; transition: opacity 400ms ease-out; }
 .answer.fragment.visible { opacity: 1; }
 
+/* simple layouts */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card .ch { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.card .k.good { color: var(--green); }
+.card .k.bad { color: #B4471F; }
+.inkbox .q { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--paper); }
+.card .q { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.huge { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1.0; color: var(--ink); }
+.inkbox .huge { color: var(--amber); }
+.card .huge { color: var(--green); }
+.iconrow { display: flex; gap: 24px; align-items: flex-start; }
+.iconrow x-icon { width: 48px; height: 48px; color: var(--blue); }
+
+/* worked example: number line */
+.exrow { display: flex; align-items: center; gap: 32px; }
+.exlab { width: 400px; display: flex; flex-direction: column; gap: 2px; }
+.exlab .a { font-size: 28px; font-weight: 600; color: var(--ink); }
+.exlab .b { font-size: 24px; color: var(--muted); }
+.track { position: relative; width: 820px; height: 56px; background: var(--paper2); border-radius: 28px; }
+.track .line { position: absolute; top: 0; width: 4px; height: 56px; background: var(--ink); }
+.track .dot { position: absolute; top: 14px; width: 28px; height: 28px; border-radius: 14px; background: var(--blue); }
+
 /* motion: content rises in on arrival */
 .rise { animation: rise 520ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
 @keyframes rise {

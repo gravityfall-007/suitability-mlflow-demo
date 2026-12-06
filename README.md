@@ -179,7 +179,7 @@ scripts/
   gate_check.py      load the registered gate and judge one user batch
 app.py               Streamlit dashboard (can log any configuration to MLflow)
 tests/               sanity tests, including the documented failure modes
-presentation/        slide sources of the seminar talk (HTML/CSS)
+presentation/        slide sources (HTML/CSS) and speaker notes (Markdown + PDF)
 docs/
   figures/           plots from the experiment, used in this README
   AI_Acknowledgement.pdf
@@ -187,9 +187,15 @@ docs/
 
 ## Slides
 
-`presentation/project/` holds the sources of the 19-slide seminar talk (one HTML file per slide plus
-`deck.css`, with speaker notes in each slide's `<aside>`). The slides use only figures from this
-experiment, no figures from the paper.
+The seminar talk has 17 slides and takes about 14½ minutes, including a 2-minute live demo. It is
+written for students who know the course lectures but not the paper: one idea per slide, a worked
+numeric example instead of formulas, and only figures from this experiment (none from the paper).
+
+| File | What it is |
+|---|---|
+| [`presentation/SPEAKER_NOTES.md`](presentation/SPEAKER_NOTES.md) | Full spoken transcript for each slide, with target times and Q&A preparation |
+| [`presentation/Speaker_Notes.pdf`](presentation/Speaker_Notes.pdf) | The same transcript as a printable PDF |
+| `presentation/project/` | Slide sources: one HTML file per slide plus `deck.css`; each slide's `<aside>` holds its transcript for presenter view |
 
 ## Use of AI tools
 

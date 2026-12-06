@@ -1,18 +1,13 @@
 <section id="problem">
 <div class="head">
 <p class="eyebrow">The problem</p>
-<h2>The model passed its test set. Will it work on a customer’s data?</h2>
+<h2>We can grade the model on our data, not on theirs</h2>
 </div>
-<div class="cards3">
-<div class="card rise" style="--i:1"><p class="k">LABELS UNAVAILABLE</p><p class="t">Expert labelling is limited or too expensive for every customer batch.</p></div>
-<div class="card rise" style="--i:2"><p class="k">LABELS UNOBSERVABLE</p><p class="t">Counterfactual outcomes, e.g. in healthcare: we never see what would have happened.</p></div>
-<div class="card rise" style="--i:3"><p class="k">LABELS ARRIVE LATE</p><p class="t">Recidivism in law enforcement is only known years after the decision.</p></div>
+<div class="vs">
+<div class="card rise" style="--i:1"><p class="k">OUR TEST SET</p><p class="huge">96 %</p><p class="t">Labels known, so accuracy can be measured.</p></div>
+<div class="inkbox rise" style="--i:2"><p class="k">THE CUSTOMER’S DATA</p><p class="huge">?</p><p class="t">No labels, so accuracy is unknown.</p></div>
 </div>
-<div class="inkbox rise" style="--i:4">
-<p class="k">Definition 3.1 · suitability</p>
-<p class="f">acc(M, D_u) ≥ acc(M, D_test) − m</p>
-<p class="t">D_u: user data, unlabelled, often shifted. m: largest accepted drop. The provider has labelled D_train, D_test, D_sf, but the left side needs D_u’s labels.</p>
-</div>
+<p class="rise" style="--i:3">Why no labels? Labelling is too expensive, the true outcome is never seen (e.g. a different treatment in healthcare), or it arrives years later (e.g. whether someone reoffends).</p>
 <div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
-<aside>About 1 min. The setting: a provider trains a classifier and measures test accuracy. A user wants to deploy it on their own data, but has no labels: labelling is too costly, outcomes are unobservable, or labels only come years later. These three examples are the paper’s own. The question becomes Definition 3.1: is accuracy on the user’s data at least test accuracy minus a margin m that the user chooses? We cannot compute the left side, because it needs the user’s labels. The whole paper is about deciding this inequality anyway, with a statistical guarantee.</aside>
+<aside>(0:50) Here is the problem. On our own test set we have labels, so we can measure accuracy: 96 percent. On the customer’s data we have no labels, so accuracy is a question mark. And often we cannot just get labels. Labelling can be too expensive. The true outcome may never be observed, for example what would have happened with a different treatment in healthcare. Or it only shows up years later, like whether someone reoffends. So we need to decide whether the model is good enough on data we cannot grade.</aside>
 </section>

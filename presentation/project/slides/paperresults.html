@@ -1,25 +1,14 @@
 <section id="paperresults">
 <div class="head">
 <p class="eyebrow">What the paper reports</p>
-<h2>29k experiments on three WILDS datasets</h2>
+<h2>Strong numbers, but nothing to compare with</h2>
 </div>
-<div class="row" style="gap:64px">
-<div class="col" style="width:1060px">
-<table class="rise" style="--i:1">
-<tr class="hd"><th style="width:24%">Dataset</th><th style="width:12%">User data</th><th style="width:22%">Accuracy</th><th style="width:24%">FPR</th><th style="width:18%">ROC AUC</th></tr>
-<tr><td>FMoW</td><td>ID</td><td>81.8 ± 3.1 %</td><td>0.027 ± 0.033</td><td>0.969</td></tr>
-<tr class="band"><td>FMoW</td><td>OOD</td><td>91.9 ± 2.5 %</td><td>0.018 ± 0.017</td><td>0.965</td></tr>
-<tr><td>RxRx1</td><td>ID</td><td>100.0 ± 0.0 %</td><td>0.000 ± 0.000</td><td>1.000</td></tr>
-<tr class="band"><td>RxRx1</td><td>OOD</td><td>97.5 ± 7.2 %</td><td>0.031 ± 0.088</td><td>0.997</td></tr>
-<tr><td>CivilComments</td><td>ID</td><td>93.3 ± 5.3 %</td><td>0.002 ± 0.007</td><td>0.997</td></tr>
-</table>
-<p class="cap">Paper’s Table 1, numbers re-typed: m = 0, α = 0.05, mean ± 95 % CI over 3 model seeds. Models: DenseNet-121 (FMoW, satellite images), ResNet-50 (RxRx1, cell images), DistilBERT (CivilComments, text).</p>
+<div class="cards3">
+<div class="card rise" style="--i:1"><p class="huge" style="color:#14213D">~29k</p><p class="t">experiments on 3 real datasets: satellite images, cell images, online comments (WILDS).</p></div>
+<div class="card rise" style="--i:2"><p class="huge" style="color:#14213D">≤3.1%</p><p class="t">of unsuitable batches wrongly called SUITABLE (m = 0, α = 0.05).</p></div>
+<div class="card rise" style="--i:3"><p class="huge">100%</p><p class="t">of accuracy drops larger than 3 % caught (satellite data).</p></div>
 </div>
-<div class="col grow" style="gap:40px">
-<div class="stat rise" style="--i:2"><p class="bigstat">100 %</p><p class="l">of FMoW runs where accuracy dropped by more than 3 % (8.4k of ~29k) were correctly not called SUITABLE.</p></div>
-<div class="stat rise" style="--i:3"><p class="n">0 baselines</p><p class="l">“A novel problem setting with no existing baselines for direct comparison” (Sec. 5.3).</p></div>
-</div>
-</div>
-<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
-<aside>About 1 min. The setup: user batches are folds of the WILDS ID or OOD splits; the remaining ID data is cut into D_test and D_sf. That gives about 29 thousand filter decisions. Accuracy here is the accuracy of the SUITABLE/INCONCLUSIVE decision against the ground-truth suitability; FPR is how often an unsuitable batch was called SUITABLE. Read out two numbers: the false-positive rate stays at or below about 3 percent at α = 0.05, and on FMoW every batch with more than 3 percent degradation was caught. Then the catch: there is no baseline, so we cannot tell how much of this a simple confidence threshold would also get. My experiment adds exactly that comparison.</aside>
+<div class="callout rise" style="--i:4"><p class="t"><b>But:</b> no comparison with any other method. The authors write that there are “no existing baselines”.</p></div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025 · Table 1 and Sec. 5.3</p><div class="num"></div></div>
+<aside>(0:50) What does the paper report? About 29 thousand experiments on three real datasets from the WILDS benchmark: satellite images, cell microscopy images and online comments. In the main setting, with m = 0 and alpha = 0.05, at most about 3 percent of unsuitable batches were wrongly called SUITABLE. On the satellite data, every batch whose accuracy dropped by more than 3 percent was caught. But look at the bottom line: they compare against nothing. They write that there are no existing baselines. So in my experiment I added two simple ones.</aside>
 </section>

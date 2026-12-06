@@ -1,15 +1,15 @@
 <section id="why" class="alt">
 <div class="head">
 <p class="eyebrow">Why this paper</p>
-<h2>A go/no-go gate for MLOps that I can rebuild on a laptop</h2>
+<h2>Why I picked it</h2>
 </div>
 <div class="cards3">
-<div class="card rise" style="--i:1"><x-icon name="Warning"></x-icon><h3>It tests harm, not change</h3><p class="ts">Drift detectors such as KS or MMD alarm on any change in the inputs. This test only fails when accuracy has probably dropped by more than m.</p></div>
-<div class="card rise" style="--i:2"><x-icon name="Verified"></x-icon><h3>Its decision can be audited</h3><p class="ts">A p-value at a chosen α gives a documented SUITABLE or INCONCLUSIVE per customer batch. The authors pitch it as a basis for SLAs.</p></div>
-<div class="card rise" style="--i:3"><x-icon name="Code"></x-icon><h3>Small enough to rebuild</h3><p class="ts">Logistic regression plus a Welch t-test: about 50 lines of scikit-learn and SciPy. It runs on a CPU in seconds.</p></div>
+<div class="card rise" style="--i:1"><x-icon name="Users"></x-icon><h3>A real MLOps problem</h3><p class="t">Should this model serve this customer? Every team that deploys models faces it.</p></div>
+<div class="card rise" style="--i:2"><x-icon name="Lightbulb"></x-icon><h3>A simple idea</h3><p class="t">A logistic regression and a t-test. Easy to explain in fifteen minutes.</p></div>
+<div class="card rise" style="--i:3"><x-icon name="Code"></x-icon><h3>Runs on a laptop</h3><p class="t">I rebuilt it myself. The whole demo runs in about ten seconds on a CPU.</p></div>
 </div>
 <div class="grow"></div>
-<p>ICML 2025 main track · course topic MLOps · code by the authors on GitHub (cleverhans-lab/suitability); my demo is an independent re-implementation.</p>
+<p>ICML 2025 · course topic: MLOps</p>
 <div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
-<aside>About 45 s. Three reasons. First, it asks the question an operator actually cares about: did the model get worse? A drift detector only tells you the data changed, which often does not matter. Second, the output is a statistical decision with a significance level, which can be logged and audited per customer; the paper explicitly mentions SLAs. Third, it is small: I could rebuild the whole thing myself in about 50 lines instead of running the authors’ code.</aside>
+<aside>(0:30) Why this paper? First, it is a real MLOps problem: every team that deploys a model has to decide whether it should serve a new customer. Second, the idea is simple, a logistic regression and a t-test, so I can explain it in fifteen minutes. Third, it is small enough to rebuild myself: my whole demo runs in about ten seconds on a laptop.</aside>
 </section>
