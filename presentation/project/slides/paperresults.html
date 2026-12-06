@@ -1,14 +1,23 @@
-<section id="paperresults">
+<section id="paperresults" class="alt">
 <div class="head">
 <p class="eyebrow">What the paper reports</p>
-<h2>Strong numbers, but nothing to compare with</h2>
+<h2>SUITABLE only when accuracy really held up</h2>
 </div>
-<div class="cards3">
-<div class="card rise" style="--i:1"><p class="huge" style="color:#14213D">~29k</p><p class="t">experiments on 3 real datasets: satellite images, cell images, online comments (WILDS).</p></div>
-<div class="card rise" style="--i:2"><p class="huge" style="color:#14213D">≤3.1%</p><p class="t">of unsuitable batches wrongly called SUITABLE (m = 0, α = 0.05).</p></div>
-<div class="card rise" style="--i:3"><p class="huge">100%</p><p class="t">of accuracy drops larger than 3 % caught (satellite data).</p></div>
+<div class="row" style="gap:48px">
+<div class="figcol rise" style="--i:1">
+<img class="fig" style="width:820px;height:347px"src="/_blob/87d2b2545fa690530b89fa1cda25985c" alt="Paper Figure 4: bar chart of the share of SUITABLE decisions per bin of accuracy difference between user and test data on FMoW-WILDS. Below minus 3 percent the share is about 0; from minus 2 to 0 percent it rises to about 17 percent (false positives, red); above 0 it rises from about 30 percent to 100 percent at 5 to 7 percent (true positives, green).">
+<p class="cap" style="width:820px">Paper Fig. 4 (FMoW, m = 0, α = 0.05). Red = wrongly SUITABLE, green = correctly SUITABLE.</p>
 </div>
-<div class="callout rise" style="--i:4"><p class="t"><b>But:</b> no comparison with any other method. The authors write that there are “no existing baselines”.</p></div>
-<div class="pn"><p class="fl">Suitability Filter · ICML 2025 · Table 1 and Sec. 5.3</p><div class="num"></div></div>
-<aside>(0:50) What does the paper report? About 29 thousand experiments on three real datasets from the WILDS benchmark: satellite images, cell microscopy images and online comments. In the main setting, with m = 0 and alpha = 0.05, at most about 3 percent of unsuitable batches were wrongly called SUITABLE. On the satellite data, every batch whose accuracy dropped by more than 3 percent was caught. But look at the bottom line: they compare against nothing. They write that there are no existing baselines. So in my experiment I added two simple ones.</aside>
+<table class="rise grow" style="--i:2">
+<tr class="hd"><th style="width:40%">Dataset</th><th style="width:20%">Data</th><th style="width:20%">Acc.</th><th style="width:20%">FPR</th></tr>
+<tr><td>FMoW</td><td>ID</td><td>81.8 %</td><td>0.027</td></tr>
+<tr class="band"><td>FMoW</td><td>OOD</td><td>91.9 %</td><td>0.018</td></tr>
+<tr><td>RxRx1</td><td>ID</td><td>100 %</td><td>0.000</td></tr>
+<tr class="band"><td>RxRx1</td><td>OOD</td><td>97.5 %</td><td>0.031</td></tr>
+<tr><td>CivilComments</td><td>ID</td><td>93.3 %</td><td>0.002</td></tr>
+</table>
+</div>
+<div class="callout rise" style="--i:3"><p class="t"><b>But:</b> no comparison with any other method. The authors write that there are “no existing baselines”.</p></div>
+<div class="pn"><p class="fl">Pouget et al., ICML 2025 · Fig. 4, Table 1 (m = 0, α = 0.05, mean of 3 seeds), Sec. 5.3</p><div class="num"></div></div>
+<aside>(1:00) Now the results. The chart is the paper’s Figure 4, on the satellite data. On the x-axis: how much the customer’s accuracy differs from the test accuracy. On the y-axis: how often the filter said SUITABLE. On the left, where accuracy dropped by more than 3 percent, it almost never says SUITABLE: those are about 8 thousand experiments, all caught. Just below zero there are a few red bars: small drops that slipped through. On the right, the more the accuracy held up, the more often it says SUITABLE, up to 100 percent. The table is their Table 1: how often the decision was right, and the false-positive rate, so how often an unsuitable batch was called SUITABLE. That stays at or below about 3 percent everywhere. But look at the bottom line: they compare against nothing. They write that there are no existing baselines. So in my experiment I added two simple ones.</aside>
 </section>

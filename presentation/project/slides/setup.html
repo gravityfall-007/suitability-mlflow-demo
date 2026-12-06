@@ -1,15 +1,23 @@
-<section id="setup" class="alt">
+<section id="setup">
 <div class="head">
-<p class="eyebrow">My experiment</p>
-<h2>30 days of a model in production</h2>
+<p class="eyebrow">My experiment · data and setup</p>
+<h2>A toy world I can see, plus digits</h2>
 </div>
-<div class="grid2">
-<div class="card rise" style="--i:1"><div class="iconrow"><x-icon name="Clock"></x-icon><p class="t">Every day, 200 new customer samples arrive. From day 11 the data start to shift.</p></div></div>
-<div class="card rise" style="--i:2"><div class="iconrow"><x-icon name="Search"></x-icon><p class="t">I generate the data, so I know the true accuracy every day. The filter does not.</p></div></div>
-<div class="card rise" style="--i:3"><div class="iconrow"><x-icon name="Warning"></x-icon><p class="t">Two simple alarms to compare: low average confidence, and a KS drift test on the inputs.</p></div></div>
-<div class="card rise" style="--i:4"><div class="iconrow"><x-icon name="Database"></x-icon><p class="t">Every day’s decision is logged in MLflow; the gate is registered as a model.</p></div></div>
+<div class="row" style="gap:48px">
+<div class="col rise" style="--i:1;gap:16px;width:430px">
+<img class="fig" style="width:430px;height:349px" src="/_blob/035f66dbe8ec3128321274ea320673f5" alt="Toy world without shift: two Gaussian blobs of points, red above and blue below a flat decision boundary at x2 = 0; the true boundary (green dashed) is flat and curves upward only for x1 above 3, where there are no training points.">
+<img class="fig" style="width:430px;height:236px" src="/_blob/91037531f4bbe9c484153c3d920096af" alt="Six handwritten 8 by 8 digits (6, 3, 4, 9, 4, 5) shown three times: clean, with heavy pixel noise, and rotated.">
 </div>
-<p class="rise" style="--i:5">Toy 2-D data, so we can see the shift, plus handwritten digits. My own code, not the authors’.</p>
-<div class="pn"><p class="fl">Suitability Filter · own experiment</p><div class="num"></div></div>
-<aside>(0:45) My experiment simulates thirty days of a model in production. Every day, 200 new customer samples arrive, and from day 11 the data start to shift. Because I generate the data myself, I know the true accuracy every day; the filter does not. I compare it with two simple alarms: one fires when the model’s average confidence drops, the other is the KS drift test on the inputs. Everything is logged in MLflow. I use toy 2-D data, so we can actually see the shift, plus handwritten digits. This is my own code, not the authors’.</aside>
+<table class="rise grow" style="--i:2">
+<tr class="hd"><th style="width:20%">Part</th><th style="width:80%">What I used</th></tr>
+<tr><td>Toy world</td><td>2-D points in two blobs; labels from a fixed rule. The true boundary bends for x1 &gt; 3, where there is no training data. Train 4,000 · D_sf 2,000 · test 2,000.</td></tr>
+<tr class="band"><td>Digits</td><td>scikit-learn’s 1,797 handwritten 8 × 8 digits. Train 700 · D_sf 400 · test 350 · the other 347 are the customer pool.</td></tr>
+<tr><td>Model</td><td>A small neural network (MLP, two layers of 32 units).</td></tr>
+<tr class="band"><td>Shifts</td><td>Toy: harmful, harmless, extrapolation, label, concept. Digits: pixel noise, rotation by 30–60°.</td></tr>
+<tr><td>Each day</td><td>200 customer samples for 30 days; the shift ramps in from day 11. m = 0.05, α = 0.05.</td></tr>
+<tr class="band"><td>Truth and baselines</td><td>True accuracy from 5,000 fresh labelled samples (toy). Compared with a low-confidence alarm and a KS drift test. All logged in MLflow.</td></tr>
+</table>
+</div>
+<div class="pn"><p class="fl">Own experiment · my own code, not the authors’</p><div class="num"></div></div>
+<aside>(1:00) Now my own experiment, starting with the data. The main data is a toy world in two dimensions, so we can actually see what happens. Points come from two blobs, and the labels follow a fixed rule. The true boundary is flat where the training data are, but bends upwards on the right, where there is no training data; that will matter later. I use 4,000 points to train the model, 2,000 for D_sf and 2,000 as the test set. As a second, more realistic world I use scikit-learn’s handwritten digits: 700 to train, 400 for D_sf, 350 to test, and the remaining 347 images are the pool that customer batches are drawn from. Below the plot you see the digits shifts: heavy pixel noise and rotation. The model is a small neural network. Every simulated day 200 customer samples arrive, for 30 days, and from day 11 the data start to shift. Because I generate the data, I know the true accuracy every day; the filter does not. I compare it with two simple alarms: one for low average confidence, and the KS drift test on the inputs. Everything is logged in MLflow. This is my own code, not the authors’.</aside>
 </section>

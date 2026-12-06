@@ -3,16 +3,12 @@
 <p class="eyebrow">How it works</p>
 <h2>Three steps, no customer labels</h2>
 </div>
-<div class="cards3">
-<div class="card rise" style="--i:1"><p class="k">STEP 1</p><p class="ch">Guess, for each sample: is the model right?</p><p class="ts">A small logistic regression reads the model’s confidence signals (top probability, entropy, gap between the top two classes). It learns this once, on spare labelled data of ours.</p></div>
-<div class="card rise" style="--i:2"><p class="k">STEP 2</p><p class="ch">Average the guesses</p><p class="ts">The average guess is an estimate of accuracy. Compute it on our test set and on the customer’s batch.</p></div>
-<div class="card rise" style="--i:3"><p class="k">STEP 3</p><p class="ch">Compare with a t-test</p><p class="ts">Is the customer’s accuracy at least test accuracy − m? Strong evidence gives SUITABLE, otherwise INCONCLUSIVE.</p></div>
+<img class="fig rise" style="--i:1;width:1300px;height:437px;align-self:center" src="/_blob/0964c2dd5455fbca6f266c25c0ef7d1b" alt="Paper Figure 2, schematic overview: the user data, test data and D_sf each pass through the classifier M; a prediction correctness estimator C combines signals s1 to ss with weights into a logit and a sigmoid to get p_c per sample; the distributions of p_c on user and test data go into a statistical hypothesis test with H0: mu_target below mu_source minus m, giving INCONCLUSIVE if p is above alpha and SUITABLE if p is at most alpha.">
+<div class="row" style="gap:48px">
+<div class="col grow rise" style="--i:2;gap:4px"><p class="eyebrow">1 · Bottom box</p><p class="small">Guess, per sample, whether M is right: a logistic regression on confidence signals, trained on spare labelled data D_sf.</p></div>
+<div class="col grow rise" style="--i:3;gap:4px"><p class="eyebrow">2 · Middle curves</p><p class="small">Collect the guesses on our test data and on the customer’s data. Their average estimates accuracy.</p></div>
+<div class="col grow rise" style="--i:4;gap:4px"><p class="eyebrow">3 · Right</p><p class="small">A one-sided t-test: is the customer’s average at least test average − m? Yes → SUITABLE, else INCONCLUSIVE.</p></div>
 </div>
-<div class="row rise" style="--i:4">
-<p class="pill s">SUITABLE</p>
-<p class="pill i">INCONCLUSIVE</p>
-<p class="grow">The only two answers. There is no “unsuitable”.</p>
-</div>
-<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
-<aside>(1:10) It works in three steps. Step one: for every single sample, guess whether the model is right. We use signals that need no labels, like the model’s highest probability, the entropy of its output, or the gap between the top two classes. A small logistic regression learns to turn these signals into a probability of being correct. It is trained once, on some spare labelled data from our side. Step two: average those guesses. The average guess is an estimate of accuracy. We do that on our test set and on the customer’s batch. Step three: compare the two averages with a one-sided t-test. If the customer’s accuracy is clearly at least the test accuracy minus m, we say SUITABLE. Otherwise we say INCONCLUSIVE. Notice that we never need a single label from the customer.</aside>
+<div class="pn"><p class="fl">Figure 2 from Pouget et al., ICML 2025</p><div class="num"></div></div>
+<aside>(1:10) This is the paper’s own overview, and it works in three steps. Step one, the bottom box: for every single sample, guess whether the model is right. We use signals that need no labels, like the model’s highest probability, the entropy of its output, or the gap between the top two classes. A small logistic regression turns these signals into a probability of being correct. It is trained once, on spare labelled data from our side, called D_sf. Step two, the middle curves: we collect those guesses on our test data and on the customer’s data. The average guess is an estimate of accuracy. Step three, on the right: compare the two averages with a one-sided t-test. If the customer’s accuracy is clearly at least the test accuracy minus m, we say SUITABLE. Otherwise INCONCLUSIVE. We never need a single label from the customer.</aside>
 </section>

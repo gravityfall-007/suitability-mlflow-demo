@@ -187,9 +187,12 @@ docs/
 
 ## Slides
 
-The seminar talk has 17 slides and takes about 14½ minutes, including a 2-minute live demo. It is
-written for students who know the course lectures but not the paper: one idea per slide, a worked
-numeric example instead of formulas, and only figures from this experiment (none from the paper).
+The seminar talk has 17 slides and takes about 15 minutes, including a short live demo. It is
+written for students who know the course lectures but not the paper: one idea per slide, plain
+language instead of formulas. It covers the paper's experimental setup (WILDS datasets, models,
+how the ~29k experiments are formed) and the data and splits of this experiment. Figures 1, 2 and 4
+and Table 1 of the paper are reproduced with a citation on the slide; all other plots come from this
+experiment.
 
 | File | What it is |
 |---|---|

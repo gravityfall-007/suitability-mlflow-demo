@@ -1,0 +1,19 @@
+<section id="papersetup">
+<div class="head">
+<p class="eyebrow">The paper’s experimental setup</p>
+<h2>Three real datasets with natural shifts</h2>
+</div>
+<table class="rise" style="--i:1">
+<tr class="hd"><th style="width:15%">Dataset</th><th style="width:22%">Input</th><th style="width:17%">Label</th><th style="width:12%">Training data</th><th style="width:13%">Model</th><th style="width:21%">Customer batches (folds)</th></tr>
+<tr><td>FMoW</td><td>Satellite images, 224 × 224</td><td>62 land-use classes</td><td>76,863 images</td><td>DenseNet-121</td><td>by year and region: 16 ID + 30 OOD</td></tr>
+<tr class="band"><td>RxRx1</td><td>Microscope images of cells</td><td>1,139 genetic treatments</td><td>40,612 images</td><td>ResNet-50</td><td>by lab batch and cell type: 4 ID + 8 OOD</td></tr>
+<tr><td>CivilComments</td><td>Online comments (text)</td><td>toxic or not</td><td>269,038 comments</td><td>DistilBERT</td><td>by group mentioned: 16 ID</td></tr>
+</table>
+<div class="cards3">
+<div class="card rise" style="--i:2"><p class="k">CUSTOMER DATA D_u</p><p class="ts">One fold, e.g. one region and time span, one lab batch, or one group.</p></div>
+<div class="card rise" style="--i:3"><p class="k">D_test AND D_sf</p><p class="ts">The rest of the ID data, cut into 15 parts; each pair gives a D_test and a D_sf.</p></div>
+<div class="card rise" style="--i:4"><p class="k">THE RUNS</p><p class="ts">~29k decisions, 3 seeds, m = 0, α = 0.05. Truth: real accuracy on D_u vs D_test.</p></div>
+</div>
+<div class="pn"><p class="fl">Pouget et al., ICML 2025 · Sec. 5.1 and App. A.2.2 · ID = same distribution as training, OOD = shifted</p><div class="num"></div></div>
+<aside>(0:50) Before the results, the paper’s setup. They use three datasets from the WILDS benchmark, which collects real distribution shifts. FMoW: satellite images, 62 land-use classes, and the shift comes from different years and regions; the model is a DenseNet-121. RxRx1: microscope images of cells, 1,139 genetic treatments to recognise, and the shift comes from different lab batches; the model is a ResNet-50. CivilComments: online comments labelled toxic or not, split by which demographic group the comment mentions; the model is DistilBERT. How is one experiment built? One fold plays the customer’s data, for example one region in one time span. The rest of the in-distribution data is cut into 15 parts, and every pair of parts gives a test set and a D_sf. That adds up to about 29 thousand decisions, with three training seeds, m = 0 and alpha = 0.05. Because these datasets have labels, they can check each decision against the real accuracy.</aside>
+</section>

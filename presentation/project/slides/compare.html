@@ -1,0 +1,17 @@
+<section id="compare">
+<div class="head">
+<p class="eyebrow">What the test compares</p>
+<h2>Two piles of guesses, one line</h2>
+</div>
+<div class="row" style="gap:48px">
+<img class="fig rise" style="--i:1;width:900px;height:600px" src="/_blob/93e8e3c8613471509271955c99cf8212" alt="Paper Figure 1: density curves of per-sample prediction correctness probability for test data (blue), a SUITABLE user dataset (green) and an UNSUITABLE user dataset (red). Dashed vertical lines mark their means. Background bands: red for UNSUITABLE, orange for SUITABLE within the margin m below the test mean, green for SUITABLE.">
+<div class="col grow">
+<p class="rise" style="--i:2">Each curve: the guessed chance of being right, over one dataset. Dashed lines: the averages (= estimated accuracy).</p>
+<p class="rise" style="--i:4"><b>Blue:</b> our test data. <b>Green:</b> a suitable customer batch. <b>Red:</b> an unsuitable one.</p>
+<p class="rise" style="--i:5">The orange band is the allowed drop m below the test average.</p>
+<div class="callout rise" style="--i:6"><p class="t">The test assumes “worse” until the data prove otherwise. INCONCLUSIVE = “can’t prove it’s safe”, not “broken”.</p></div>
+</div>
+</div>
+<div class="pn"><p class="fl">Figure 1 from Pouget et al., ICML 2025</p><div class="num"></div></div>
+<aside>(1:00) Here is what the test actually compares, again the paper’s figure. Each curve shows the guessed chance of being right, over all samples of one dataset. The dashed lines are the averages, so they are the estimated accuracies. Blue is our test data. Green is a customer batch that is fine: its average is even a bit higher. Red is a customer batch that is not fine: many samples get low guesses, and its average is far to the left. The orange band is the allowed drop m below the test average. The t-test checks whether the customer’s average is clearly to the right of the start of that band. One important detail: the test assumes the model got worse until the data prove otherwise. So INCONCLUSIVE means “I can’t prove it is safe”, not “it is broken”. A small batch, for example, gives INCONCLUSIVE simply because there is too little evidence.</aside>
+</section>
