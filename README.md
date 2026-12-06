@@ -187,12 +187,13 @@ docs/
 
 ## Slides
 
-The seminar talk has 17 slides and takes about 15 minutes, including a short live demo. It is
-written for students who know the course lectures but not the paper: one idea per slide, plain
-language instead of formulas. It covers the paper's experimental setup (WILDS datasets, models,
-how the ~29k experiments are formed) and the data and splits of this experiment. Figures 1, 2 and 4
-and Table 1 of the paper are reproduced with a citation on the slide; all other plots come from this
-experiment.
+The seminar talk has 18 slides and takes about 15 minutes, including a short live demo. It is
+written for students who know the course lectures but not the paper: one idea per slide, each
+equation shown next to a plain-language reading. It covers the main equations (suitability
+definition, correctness estimator, accuracy estimate, hypotheses, Welch statistic, margin
+correction), the paper's experimental setup (WILDS datasets, models, how the ~29k experiments are
+formed) and the data and splits of this experiment. Figures 1, 2 and 4 and Table 1 of the paper are
+reproduced with a citation on the slide; all other plots come from this experiment.
 
 | File | What it is |
 |---|---|

@@ -1,0 +1,16 @@
+<section id="equations">
+<div class="head">
+<p class="eyebrow">The method in equations</p>
+<h2>Five equations, one idea</h2>
+</div>
+<div class="eqrows">
+<div class="eqrow rise" style="--i:1"><p class="k">① Goal (Def. 3.1)</p><div class="eqcell"><img class="eqimg" style="width:580px;height:46px" src="/_blob/d95445b980c746c9bae960ab42eeb8ee" alt="Acc(M, D_u) ≥ Acc(M, D_test) − m"></div><p class="w">Suitable if accuracy drops by at most m. Needs labels we don’t have.</p></div>
+<div class="eqrow rise" style="--i:2"><p class="k">② Estimator C</p><div class="eqcell"><img class="eqimg" style="width:439px;height:51px" src="/_blob/b661452ac17950e1bfe9956c7a333211" alt="p_c(x) = σ(wᵀ s(x; M) + b)"></div><p class="w">Logistic regression on the signals s, trained on D_sf.</p></div>
+<div class="eqrow rise" style="--i:3"><p class="k">③ Accuracy estimate</p><div class="eqcell"><img class="eqimg" style="width:551px;height:88px" src="/_blob/d9afd165f7874fedf082c1f546d18c4c" alt="μ̂_D = (1/|D|) Σ over x in D of p_c(x) ≈ Acc(M, D)"></div><p class="w">The average guess on a dataset estimates its accuracy.</p></div>
+<div class="eqrow rise" style="--i:4"><p class="k">④ Hypotheses (Eq. 6–7)</p><div class="eqcell"><img class="eqimg" style="width:892px;height:48px" src="/_blob/82120c8a9c5f543602abe68fe528774d" alt="H0: μ_target < μ_source − m;  H1: μ_target ≥ μ_source − m"></div><p class="w">Start from “worse”. SUITABLE only if H₀ is rejected.</p></div>
+<div class="eqrow rise" style="--i:5"><p class="k">⑤ Welch t-test (Eq. 13)</p><div class="eqcell"><img class="eqimg" style="width:827px;height:70px" src="/_blob/a8bd201e03e39275ee187c760addbc0a" alt="t = (μ̂_u + m − μ̂_test) / SE,  SE = sqrt(σ̂_u² / |D_u| + σ̂_test² / |D_test|)"></div><p class="w">One-sided: SUITABLE if p ≤ α, else INCONCLUSIVE.</p></div>
+</div>
+<p class="cap">The paper’s Eq. 13 writes t with the opposite sign (test minus margin-adjusted user mean); it is the same test. Degrees of freedom: Welch–Satterthwaite.</p>
+<div class="pn"><p class="fl">Pouget et al., ICML 2025 · Sec. 3–4 and App. A.1.1</p><div class="num"></div></div>
+<aside>(1:00) Now the same idea in five equations. One, the goal, from Definition 3.1: the model is suitable if its accuracy on the customer’s data is at least the test accuracy minus m. We can’t compute the left side, because it needs labels. Two, the estimator: p_c of x is a logistic regression, a weighted sum of the signals passed through a sigmoid. Three: averaging p_c over a dataset gives mu-hat, the estimated accuracy. Four, the hypotheses: the null hypothesis is the bad case, that the customer’s mean is more than m below the test mean. Five, Welch’s t statistic: the customer mean plus m minus the test mean, divided by the standard error. If the one-sided p-value is at most alpha, we reject H0 and say SUITABLE. Welch’s version allows the two datasets to have different sizes and variances.</aside>
+</section>
