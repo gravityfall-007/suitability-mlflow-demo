@@ -1,0 +1,14 @@
+<section id="verdict" class="alt">
+<div class="head">
+<p class="eyebrow">Critical assessment 3 / 3</p>
+<h2>Would I use it?</h2>
+</div>
+<div class="cards3">
+<div class="card rise" style="--i:1"><p class="k good">YES, WHEN</p><p class="t">Batches of a few hundred samples, the shift is in the inputs, and I can label a few samples now and then.</p></div>
+<div class="card rise" style="--i:2"><p class="k bad">NO, WHEN</p><p class="t">One wrong prediction is dangerous, the meaning of labels changes, or batches are tiny.</p></div>
+<div class="card rise" style="--i:3"><p class="k">LINK TO THE COURSE</p><p class="t">Extends drift detection (MLOps lecture). Depends on calibration (trustworthiness lecture).</p></div>
+</div>
+<div class="callout rise" style="--i:4"><p class="t"><b>In practice:</b> run it next to a drift detector. Drift + SUITABLE → keep serving. INCONCLUSIVE → label a sample and check.</p></div>
+<div class="pn"><p class="fl">Suitability Filter · critical assessment</p><div class="num"></div></div>
+<aside>(0:40) Would I use it? Yes, as a cheap gate before a classifier serves a customer: when batches have a few hundred samples, when the shift is in the inputs, and when I can afford to label a few samples now and then. No, when a single wrong prediction is dangerous, when the meaning of the labels changes, or with tiny batches. It connects two lectures: it extends drift detection from the MLOps lecture, and it depends on calibration from the trustworthiness lecture. In practice I would run it next to a drift detector. Drift plus SUITABLE: keep serving. INCONCLUSIVE: label a sample and check.</aside>
+</section>

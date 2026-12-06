@@ -1,11 +1,12 @@
 <section id="takeaway" class="accent nofoot">
 <div class="head">
 <p class="eyebrow">Takeaway</p>
-<h2>Test for harm, not change, and trust SUITABLE only as far as C is calibrated.</h2>
+<h2>Ask “did my model get worse?”, not “did the data change?”</h2>
+<p>And remember: the answer is only as honest as the model’s confidence.</p>
 </div>
 <div class="col" style="gap:12px">
 <p class="eyebrow">Quiz</p>
-<p>A user’s data shifts along the decision boundary; accuracy stays the same. What do the suitability filter and a KS drift test say?</p>
+<p>A customer’s data shift along the decision boundary; accuracy stays the same. What do the suitability filter and a KS drift test say?</p>
 </div>
 <div class="quiz">
 <div class="opt rise" style="--i:1"><p class="t"><b>A</b>  Filter INCONCLUSIVE, KS silent</p></div>
@@ -13,6 +14,6 @@
 <div class="opt rise" style="--i:3"><p class="t"><b>C</b>  Both raise an alarm</p></div>
 <div class="opt rise" style="--i:4"><p class="t"><b>D</b>  Filter SUITABLE, KS silent</p></div>
 </div>
-<div class="answer fragment"><p class="t"><b>B.</b> Accuracy did not drop, so non-inferiority can be shown; KS only sees that the inputs changed. My scenario 05: 30 / 30 SUITABLE, 20 KS alarms.</p></div>
-<aside>About 1 min. One sentence to remember: the suitability filter tests whether the model got worse, not whether the data changed, and its answer is only as good as the calibration of the correctness estimator on the user’s data. Then the quiz: give the audience a few seconds and a show of hands, then click to reveal the answer, B. Follow-up question if there is time: what changes if the shift moves into a region with no training data? Answer: the filter may wrongly say SUITABLE, as in the extrapolation scenario.</aside>
+<div class="answer fragment"><p class="t"><b>B.</b> Accuracy didn’t drop, so the filter can show the model is fine; KS only sees that the inputs changed. My slide 12: 30 / 30 SUITABLE, 20 KS alarms.</p></div>
+<aside>(0:45) If you remember one thing: ask “did my model get worse?”, not “did the data change?”, and remember that the answer is only as honest as the model’s confidence. Quick quiz. A customer’s data shift along the decision boundary, and accuracy stays the same. What do the filter and the KS test say? [Wait a few seconds, ask for a show of hands, then click to reveal.] The answer is B: the filter says SUITABLE and the KS test raises an alarm, just like my scenario on slide 12. Thank you, I am happy to take questions.</aside>
 </section>

@@ -1,7 +1,7 @@
 <section id="extrap">
 <div class="head">
-<p class="eyebrow">Result 3 · extrapolation</p>
-<h2>Confidently wrong, silently SUITABLE</h2>
+<p class="eyebrow">Result 3 · where it fails</p>
+<h2>Fooled: a confidently wrong model</h2>
 </div>
 <div class="row" style="gap:40px">
 <img class="fig rise" style="--i:1;width:578px;height:470px" src="/_blob/2cb588533a7edd5bfae9b102aaeb3a6e" alt="Toy world on day 30 of the extrapolation shift: the user batch sits at x1 between 4 and 8, where the true boundary curves sharply upward but the model boundary stays flat. Most points above the model boundary are misclassified.">
@@ -10,8 +10,8 @@
 <div class="row" style="gap:64px">
 <div class="stat rise" style="--i:3"><p class="n bad">0.49 vs 0.95</p><p class="l">true vs estimated accuracy, day 30</p></div>
 <div class="stat rise" style="--i:4"><p class="n bad">9 days</p><p class="l">harmful, yet called SUITABLE</p></div>
-<div class="stat rise" style="--i:5"><p class="n">0 alarms</p><p class="l">from the confidence baseline too</p></div>
+<div class="stat rise" style="--i:5"><p class="n">0 alarms</p><p class="l">from the confidence alarm either</p></div>
 </div>
 <div class="pn"><p class="fl">Suitability Filter · own experiment, scenario 07</p><div class="num"></div></div>
-<aside>About 1 min. The failure case, and the one I designed on purpose. The user data moves into the region where the true boundary curves up but there was no training data. The model extrapolates its flat boundary and is confidently wrong. Every signal (confidence, margin, energy) still says “easy sample”, so C predicts correctness near 0.95 while the truth is 0.49. The filter says SUITABLE on 9 harmful days. This is exactly Remark 4.5: C is not calibrated on the target, so there is no guarantee. The confidence baseline is fooled the same way. Only KS notices that something changed, but it cannot say whether it matters. The concept-shift scenario (08) gives the same picture: 16 false SUITABLE days.</aside>
+<aside>(0:50) And here is where it fails, on purpose. The data move into a region where the model never saw training data, and where the true boundary curves away. The model keeps its flat boundary and is confidently wrong. True accuracy falls to 0.49, but the estimate stays at 0.95, because every signal still says “easy”. The filter says SUITABLE on 9 harmful days, and the confidence alarm is fooled too. This is the catch from slide 7, the paper’s Remark 4.5, happening in practice.</aside>
 </section>

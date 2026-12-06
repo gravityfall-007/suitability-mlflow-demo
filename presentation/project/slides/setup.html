@@ -1,19 +1,23 @@
-<section id="setup" class="alt">
+<section id="setup">
 <div class="head">
-<p class="eyebrow">My experiment</p>
-<h2>A 30-day production simulation in MLflow</h2>
+<p class="eyebrow">My experiment · data and setup</p>
+<h2>A toy world I can see, plus digits</h2>
 </div>
-<table class="rise" style="--i:1">
-<tr class="hd"><th style="width:18%">Part</th><th style="width:82%">What I built</th></tr>
-<tr><td>Worlds</td><td>2-D toy world: two Gaussian blobs with a fixed P(y | x); the true boundary bends for x1 &gt; 3, where there is no training data. Second world: scikit-learn digits (8 × 8 images).</td></tr>
-<tr class="band"><td>Model and filter</td><td>MLP classifier; 12 signals → logistic regression on D_sf → one-sided Welch test.</td></tr>
-<tr><td>Each day</td><td>n = 200 user samples, m = 0.05, α = 0.05; 30 days, the shift ramps in from day 11.</td></tr>
-<tr class="band"><td>Ground truth</td><td>True accuracy from 5,000 fresh labelled samples per day, hidden from the filter.</td></tr>
-<tr><td>Shifts</td><td>Covariate (harmful and benign), label, extrapolation, concept; digits with pixel noise or rotation.</td></tr>
-<tr class="band"><td>Baselines</td><td>Mean-confidence threshold; per-feature KS test on the inputs (Bonferroni-corrected).</td></tr>
-<tr><td>MLflow</td><td>Parameters, one metric step per day, plots, and the gate as a pyfunc model at alias @champion.</td></tr>
+<div class="row" style="gap:48px">
+<div class="col rise" style="--i:1;gap:16px;width:430px">
+<img class="fig" style="width:430px;height:349px" src="/_blob/035f66dbe8ec3128321274ea320673f5" alt="Toy world without shift: two Gaussian blobs of points, red above and blue below a flat decision boundary at x2 = 0; the true boundary (green dashed) is flat and curves upward only for x1 above 3, where there are no training points.">
+<img class="fig" style="width:430px;height:236px" src="/_blob/91037531f4bbe9c484153c3d920096af" alt="Six handwritten 8 by 8 digits (6, 3, 4, 9, 4, 5) shown three times: clean, with heavy pixel noise, and rotated.">
+</div>
+<table class="rise grow" style="--i:2">
+<tr class="hd"><th style="width:20%">Part</th><th style="width:80%">What I used</th></tr>
+<tr><td>Toy world</td><td>2-D points in two blobs; labels from a fixed rule. The true boundary bends for x1 &gt; 3, where there is no training data. Train 4,000 · D_sf 2,000 · test 2,000.</td></tr>
+<tr class="band"><td>Digits</td><td>scikit-learn’s 1,797 handwritten 8 × 8 digits. Train 700 · D_sf 400 · test 350 · the other 347 are the customer pool.</td></tr>
+<tr><td>Model</td><td>A small neural network (MLP, two layers of 32 units).</td></tr>
+<tr class="band"><td>Shifts</td><td>Toy: harmful, harmless, extrapolation, label, concept. Digits: pixel noise, rotation by 30–60°.</td></tr>
+<tr><td>Each day</td><td>200 customer samples for 30 days; the shift ramps in from day 11. m = 0.05, α = 0.05.</td></tr>
+<tr class="band"><td>Truth and baselines</td><td>True accuracy from 5,000 fresh labelled samples (toy). Compared with a low-confidence alarm and a KS drift test. All logged in MLflow.</td></tr>
 </table>
-<p class="rise" style="--i:2">13 scenarios, each with a written prediction before the run. <span class="mono">uv run python scripts/run_scenarios.py</span> reproduces all of them in about 10 s on a laptop CPU.</p>
-<div class="pn"><p class="fl">Suitability Filter · own experiment</p><div class="num"></div></div>
-<aside>About 1 min. My own re-implementation, not the authors’ code. The toy world is chosen so that I know the true accuracy every day: labels follow a fixed rule, so I can draw fresh labelled samples just for scoring, which the filter never sees. The true boundary bends in a region with no training data, which lets me provoke confident mistakes. The two baselines are the ones the assignment suggests: a confidence threshold and a KS drift test. Everything is tracked in MLflow: each day is a metric step, so the MLflow chart view is the monitoring timeline, and the gate is registered as a model, the way a deployment pipeline would load it.</aside>
+</div>
+<div class="pn"><p class="fl">Own experiment · my own code, not the authors’</p><div class="num"></div></div>
+<aside>(0:55) Now my own experiment, starting with the data. The main data is a 2-D toy world, so we can see what happens: two blobs of points, labels from a fixed rule, and a true boundary that bends on the right, where there is no training data. That will matter later. 4,000 points train the model, 2,000 are D_sf, 2,000 the test set. The second world is scikit-learn’s handwritten digits: 700 to train, 400 for D_sf, 350 to test, and the other 347 are the customer pool, shifted with pixel noise or rotation. Every simulated day, 200 customer samples arrive for 30 days, shifting from day 11. I know the true accuracy; the filter does not. I compare it with a low-confidence alarm and a KS drift test, all logged in MLflow.</aside>
 </section>
