@@ -179,7 +179,7 @@ scripts/
   gate_check.py      load the registered gate and judge one user batch
 app.py               Streamlit dashboard (can log any configuration to MLflow)
 tests/               sanity tests, including the documented failure modes
-presentation/        slide sources of the seminar talk (HTML/CSS)
+presentation/        slide sources (HTML/CSS) and speaker notes (Markdown + PDF)
 docs/
   figures/           plots from the experiment, used in this README
   AI_Acknowledgement.pdf
@@ -187,9 +187,20 @@ docs/
 
 ## Slides
 
-`presentation/project/` holds the sources of the 19-slide seminar talk (one HTML file per slide plus
-`deck.css`, with speaker notes in each slide's `<aside>`). The slides use only figures from this
-experiment, no figures from the paper.
+The seminar talk has 18 slides and takes about 15 minutes, including a short live demo. It is
+written for students who know the course lectures but not the paper: one idea per slide, each
+equation shown next to a plain-language reading. It covers the main equations (suitability
+definition, correctness estimator, accuracy estimate, hypotheses, Welch statistic, margin
+correction), the paper's experimental setup (WILDS datasets, models, how the ~29k experiments are
+formed) and the data and splits of this experiment. Figures 1, 2 and 4 and Table 1 of the paper are
+reproduced with a citation on the slide; all other plots come from this experiment.
+
+| File | What it is |
+|---|---|
+| [`presentation/SPEAKER_NOTES.md`](presentation/SPEAKER_NOTES.md) | Full spoken transcript for each slide, with target times and Q&A preparation |
+| [`presentation/Speaker_Notes.pdf`](presentation/Speaker_Notes.pdf) | The same transcript as a printable PDF |
+| [`presentation/QA_PREP.md`](presentation/QA_PREP.md) · [`QA_Prep.pdf`](presentation/QA_Prep.pdf) | 63 likely questions from the lecturer and audience, with answers: predict-then-run, method and equation details, code details, decisions, broader questions |
+| `presentation/project/` | Slide sources: one HTML file per slide plus `deck.css`; each slide's `<aside>` holds its transcript for presenter view |
 
 ## Use of AI tools
 

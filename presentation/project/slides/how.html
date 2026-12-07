@@ -1,0 +1,14 @@
+<section id="how" class="alt">
+<div class="head">
+<p class="eyebrow">How it works</p>
+<h2>Three steps, no customer labels</h2>
+</div>
+<img class="fig rise" style="--i:1;width:1300px;height:437px;align-self:center" src="/_blob/0964c2dd5455fbca6f266c25c0ef7d1b" alt="Paper Figure 2, schematic overview: the user data, test data and D_sf each pass through the classifier M; a prediction correctness estimator C combines signals s1 to ss with weights into a logit and a sigmoid to get p_c per sample; the distributions of p_c on user and test data go into a statistical hypothesis test with H0: mu_target below mu_source minus m, giving INCONCLUSIVE if p is above alpha and SUITABLE if p is at most alpha.">
+<div class="row" style="gap:48px">
+<div class="col grow rise" style="--i:2;gap:4px"><p class="eyebrow">1 · Bottom box</p><p class="small">Guess, per sample, whether M is right: a logistic regression on confidence signals, trained on spare labelled data D_sf.</p></div>
+<div class="col grow rise" style="--i:3;gap:4px"><p class="eyebrow">2 · Middle curves</p><p class="small">Collect the guesses on our test data and on the customer’s data. Their average estimates accuracy.</p></div>
+<div class="col grow rise" style="--i:4;gap:4px"><p class="eyebrow">3 · Right</p><p class="small">A one-sided t-test: is the customer’s average at least test average − m? Yes → SUITABLE, else INCONCLUSIVE.</p></div>
+</div>
+<div class="pn"><p class="fl">Figure 2 from Pouget et al., ICML 2025</p><div class="num"></div></div>
+<aside>(0:55) This is the paper’s own overview, in three steps. Step one, the bottom box: for every sample, guess whether the model is right, using signals that need no labels, like the model’s top probability or the entropy of its output. A small logistic regression learns this once, on spare labelled data called D_sf. Step two, the middle curves: collect these guesses on our test data and on the customer’s data; the average guess estimates accuracy. Step three, on the right: a one-sided t-test checks whether the customer’s average is at least the test average minus m. If yes, SUITABLE; otherwise INCONCLUSIVE. We never need a label from the customer.</aside>
+</section>

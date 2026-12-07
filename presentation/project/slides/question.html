@@ -1,0 +1,13 @@
+<section id="question">
+<div class="head">
+<p class="eyebrow">The key idea</p>
+<h2>Ask a different question</h2>
+</div>
+<div class="vs">
+<div class="card rise" style="--i:1"><p class="k">DRIFT DETECTOR (MLOps lecture)</p><p class="q">“Did the data change?”</p><p class="t">Alarms on any change, even a harmless one.</p></div>
+<div class="inkbox rise" style="--i:2"><p class="k">SUITABILITY FILTER</p><p class="q">“Did my model get worse?”</p><p class="t">Only fails when accuracy has probably dropped by more than an allowed margin m.</p></div>
+</div>
+<div class="callout rise" style="--i:3"><p class="t"><b>In one sentence:</b> estimate the accuracy without labels, then test whether it dropped by more than m.</p></div>
+<div class="pn"><p class="fl">Suitability Filter · ICML 2025</p><div class="num"></div></div>
+<aside>(0:50) The key idea is to ask a different question. In the MLOps lecture we saw drift detectors, like the KS test. They ask: did the data change? The trouble is that data change all the time, and often it does not matter. The suitability filter asks: did my model get worse? It only raises a flag when accuracy has probably dropped by more than an amount m that you are willing to accept. In one sentence: estimate the accuracy without labels, then test whether it dropped by more than m.</aside>
+</section>
